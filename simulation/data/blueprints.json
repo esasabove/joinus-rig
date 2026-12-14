@@ -1,0 +1,220 @@
+{
+  "metadata": {
+    "status": "unvalidated_candidates",
+    "source": "redesign/SOLUTION-BLUEPRINTS.md \u00a72 (nine candidate Leader condition sets); thresholds are simulation-derived candidates, not validated for the canonical empty-start setup per simulation/CONTRACT.md",
+    "reveal_power_label": "extra_action = the canonical baseline \"one immediate extra basic action\" in simulation/CONTRACT.md candidate-variants table; applied to all nine candidates",
+    "condition_fields": "need: type+value; outnumber: type_a+type_b+gap (CONTRACT.md pile[type_a] >= pile[type_b] + gap); refuse: type",
+    "count": 9
+  },
+  "blueprints": [
+    {
+      "id": "north_star",
+      "name": "North Star",
+      "conditions": [
+        {
+          "kind": "need",
+          "type": "social_pressure",
+          "value": 6
+        },
+        {
+          "kind": "need",
+          "type": "publicity",
+          "value": 2
+        },
+        {
+          "kind": "refuse",
+          "type": "physical_control"
+        }
+      ],
+      "reveal_power": "extra_action",
+      "objective_text": "Build a beloved movement-brand: lots of belonging, some publicity, and nobody physically held.",
+      "flavour_text": "The company that is definitely changing the world, and would like you to say so."
+    },
+    {
+      "id": "the_opportunity",
+      "name": "The Opportunity",
+      "conditions": [
+        {
+          "kind": "need",
+          "type": "social_pressure",
+          "value": 5
+        },
+        {
+          "kind": "need",
+          "type": "financial_extortion",
+          "value": 4
+        },
+        {
+          "kind": "refuse",
+          "type": "physical_control"
+        }
+      ],
+      "reveal_power": "extra_action",
+      "objective_text": "Sell belonging: strong Social Pressure and money coming in, with no Physical Control \u2014 a held person can't sell.",
+      "flavour_text": "The sales organisation that is definitely not a pyramid scheme."
+    },
+    {
+      "id": "the_vanguard",
+      "name": "The Vanguard",
+      "conditions": [
+        {
+          "kind": "outnumber",
+          "type_a": "social_pressure",
+          "type_b": "leadership",
+          "gap": 2
+        },
+        {
+          "kind": "need",
+          "type": "thought_reform",
+          "value": 6
+        },
+        {
+          "kind": "refuse",
+          "type": "financial_extortion"
+        }
+      ],
+      "reveal_power": "extra_action",
+      "objective_text": "A crowd-led cause: people outnumber the leader, doctrine is strong, and money stays out.",
+      "flavour_text": "The political sect that has the correct analysis of everything."
+    },
+    {
+      "id": "sunrise_wellness",
+      "name": "Sunrise Wellness",
+      "conditions": [
+        {
+          "kind": "need",
+          "type": "behaviour_modification",
+          "value": 8
+        },
+        {
+          "kind": "need",
+          "type": "publicity",
+          "value": 2
+        },
+        {
+          "kind": "refuse",
+          "type": "thought_reform"
+        }
+      ],
+      "reveal_power": "extra_action",
+      "objective_text": "Sell calm conduct, not doctrine: Behaviour is the product, a little Publicity, no Thought Reform.",
+      "flavour_text": "The retreat where the breathing exercises cost more than the rent."
+    },
+    {
+      "id": "the_clearing",
+      "name": "The Clearing",
+      "conditions": [
+        {
+          "kind": "need",
+          "type": "thought_reform",
+          "value": 7
+        },
+        {
+          "kind": "need",
+          "type": "financial_extortion",
+          "value": 3
+        },
+        {
+          "kind": "refuse",
+          "type": "leadership"
+        }
+      ],
+      "reveal_power": "extra_action",
+      "objective_text": "Sell the curriculum: Thought Reform leads, money flows per level, and no single leader.",
+      "flavour_text": "You are not clear yet. You can be. It costs money."
+    },
+    {
+      "id": "the_restored",
+      "name": "The Restored",
+      "conditions": [
+        {
+          "kind": "outnumber",
+          "type_a": "behaviour_modification",
+          "type_b": "thought_reform",
+          "gap": 3
+        },
+        {
+          "kind": "need",
+          "type": "leadership",
+          "value": 5
+        },
+        {
+          "kind": "refuse",
+          "type": "publicity"
+        }
+      ],
+      "reveal_power": "extra_action",
+      "objective_text": "Rules over teaching: Behaviour far above Thought, strong Leadership, and no Publicity \u2014 recruitment stays in the family.",
+      "flavour_text": "Everything was wrong until one man had a vision. Now everything is right."
+    },
+    {
+      "id": "the_garden",
+      "name": "The Garden",
+      "conditions": [
+        {
+          "kind": "need",
+          "type": "behaviour_modification",
+          "value": 7
+        },
+        {
+          "kind": "need",
+          "type": "social_pressure",
+          "value": 5
+        },
+        {
+          "kind": "refuse",
+          "type": "financial_extortion"
+        }
+      ],
+      "reveal_power": "extra_action",
+      "objective_text": "Run a household: conduct and belonging, nothing to buy \u2014 no Financial Extortion.",
+      "flavour_text": "The commune that grows its own food and its own consensus."
+    },
+    {
+      "id": "the_iron_chapter",
+      "name": "The Iron Chapter",
+      "conditions": [
+        {
+          "kind": "need",
+          "type": "leadership",
+          "value": 6
+        },
+        {
+          "kind": "need",
+          "type": "physical_control",
+          "value": 3
+        },
+        {
+          "kind": "refuse",
+          "type": "publicity"
+        }
+      ],
+      "reveal_power": "extra_action",
+      "objective_text": "One person's word settles it: Leadership dominates, Physical Control backs it, and no Publicity.",
+      "flavour_text": "The brotherhood with a patch, a code, and a very short membership list."
+    },
+    {
+      "id": "the_ark",
+      "name": "The Ark",
+      "conditions": [
+        {
+          "kind": "need",
+          "type": "thought_reform",
+          "value": 5
+        },
+        {
+          "kind": "need",
+          "type": "physical_control",
+          "value": 4
+        },
+        {
+          "kind": "refuse",
+          "type": "social_pressure"
+        }
+      ],
+      "reveal_power": "extra_action",
+      "objective_text": "Prepare a refuge: doctrine and walls, but no belonging \u2014 the cult must be lonely, with no Social Pressure.",
+      "flavour_text": "The world outside is ending. We have built somewhere to wait."
+    }
+  ]
+}

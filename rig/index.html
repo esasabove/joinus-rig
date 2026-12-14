@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JoinUs — simulation rig</title>
+<style>
+  :root{color-scheme:dark;--bg:#14161a;--panel:#1e2229;--line:#39404d;--txt:#e8eaf0;--dim:#9aa3b2;--acc:#e0b458}
+  *{box-sizing:border-box} body{margin:0;font:14px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--txt)}
+  header,main{max-width:1280px;margin:auto;padding:12px 16px} h1{font-size:20px;margin:4px 0 10px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:end} .panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0}
+  label{font-size:12px;color:var(--dim);display:flex;flex-direction:column;gap:3px}
+  input,select{background:#11141a;color:var(--txt);border:1px solid var(--line);border-radius:5px;padding:6px}
+  button{background:#2a303b;color:var(--txt);border:1px solid var(--line);border-radius:5px;padding:6px 10px;cursor:pointer}
+  button:hover{border-color:var(--acc)} button:disabled{opacity:.45;cursor:default}
+  button.primary{background:#4a3a17;border-color:var(--acc)}
+  #board{display:grid;grid-template-columns:repeat(7,minmax(130px,1fr));gap:8px}
+  .dept{background:#171b21;border:1px solid var(--line);border-radius:6px;padding:8px;min-height:110px}
+  .dept h3{margin:0 0 6px;font-size:12px;text-transform:uppercase;color:var(--dim)}
+  .count{font-size:20px;color:var(--acc);float:right}
+  .chip{display:block;font-size:11px;background:#232833;border-radius:4px;padding:2px 5px;margin:3px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #legal{display:flex;flex-wrap:wrap;gap:6px} .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:900px){#board{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+  #log{height:260px;overflow:auto;font-size:12px} #log div{padding:2px 0;border-bottom:1px solid #262c36}
+  .dim{color:var(--dim)} .warn{color:#e08a58} #cover{background:#3a2413;border-color:#e08a58}
+  .handcard{text-align:left;margin:3px} .seat.active{outline:2px solid var(--acc)}
+  .badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.02em;border:1px solid var(--acc);color:var(--acc);border-radius:4px;padding:1px 5px;margin-left:5px;vertical-align:middle}
+  .chipbtn{display:block;width:100%;text-align:left;font-size:11px;background:#232833;border-radius:4px;padding:2px 5px;margin:3px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .chipbtn.last{outline:2px solid var(--acc);background:#3a3320}
+  #previewBody .quote{font-style:italic;margin:4px 0} #previewBody .who{font-style:normal;font-weight:700;color:var(--acc)}
+  .checklist{margin:6px 0;padding-left:18px} .met{color:#8fd18f} .unmet{color:var(--txt)}
+  #hints div{padding:3px 0;border-bottom:1px solid #262c36}
+  details.panel summary{cursor:pointer;font-weight:700} .q{padding:2px 0;color:var(--dim)} .q b{color:var(--txt)}
+</style>
+</head>
+<body>
+<header>
+  <h1>JoinUs — simulation / debugging rig</h1>
+  <div class="row">
+    <label>Seed <input id="seed" data-testid="seed" type="number" value="42" style="width:110px"></label>
+    <label>Players <select id="players" data-testid="players"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+    <label>Turns each <select id="clock"><option>6</option><option>8</option><option selected>12</option></select></label>
+    <label>Win check <select id="victory"><option value="start_of_turn" selected>Start</option><option value="end_of_turn">End</option><option value="both">Both</option></select></label>
+    <label>Timeout <select id="timeout"><option value="draw">Draw</option><option value="closest_blueprint" selected>Closest blueprint</option></select></label>
+    <label>Effects <select id="effects"><option value="none">None</option><option value="capped_recruit">Recruit</option><option value="one_shot_protect">Protect</option><option value="reworked_bind">Bind</option><option value="mixed_small_set" selected>Mixed small</option></select></label>
+    <label>Reveal power <select id="revealpow"><option value="extra_action" selected>+1 action</option><option value="none">None</option><option value="draw2_keep1">Draw 2 keep 1</option><option value="persistent_extra_action">Persistent +1</option></select></label>
+    <label><input id="debugmode" type="checkbox" data-testid="debugmode"> Omniscient debug view</label>
+    <button id="start" class="primary" data-testid="start">Start game</button>
+    <button id="step" data-testid="step">Step agent</button>
+    <button id="run" data-testid="run">Run agents</button>
+    <button id="demo" data-testid="demo">Watch demo game</button>
+  </div>
+  <div id="seats" class="row" style="margin-top:8px"></div>
+</header>
+<main>
+  <details id="howto" class="panel" open>
+    <summary>How to play (click to collapse)</summary>
+    <ol style="margin:8px 0">
+      <li>Your secret Leader card is your <b>objective</b>: a cult shape you can run. Keep it hidden.</li>
+      <li>Each turn you win-check first, draw, then <b>place one member</b> into their department or <b>remove one</b> member.</li>
+      <li>Reveal your Leader card once to gain a bonus action — but everyone then knows exactly how to block you.</li>
+      <li>If your department has a type you must not have, <b>purge</b> it on your turn.</li>
+      <li>Click any card for a preview with its Leader/Member flavour quotes, or use <b>Hint</b> for ranked moves and draw odds.</li>
+    </ol>
+    <button id="howtoClose">Got it</button>
+  </details>
+  <div id="status" class="panel" data-testid="status">Configure seats, then Start game.</div>
+  <div id="banner" class="panel" hidden data-testid="banner"></div>
+  <div id="cover" class="panel" hidden>
+    <strong>Pass the device / look away.</strong>
+    <span id="coverText"></span>
+    <button id="revealhand" data-testid="revealhand">Show my hand &amp; blueprint</button>
+  </div>
+  <div id="private" class="panel" hidden>
+    <div id="objective" data-testid="objective"></div>
+    <div id="myhand"></div>
+  </div>
+  <section id="preview" class="panel" data-testid="preview">
+    <h3 style="margin-top:0">Card preview</h3>
+    <div id="previewBody" class="dim">Select a card in hand or on the board to preview it — department, effect and flavour quotes appear here.</div>
+    <div id="previewActions" style="margin-top:6px"></div>
+  </section>
+  <h2 style="font-size:15px">Cult departments</h2>
+  <div id="board" data-testid="board"></div>
+  <div class="grid2">
+    <section class="panel"><h3 style="margin-top:0">Players</h3><div id="playerslist"></div></section>
+    <section class="panel"><h3 style="margin-top:0">Legal actions <span class="dim">(current seat)</span></h3>
+      <div style="margin-bottom:6px"><button id="hintbtn" data-testid="hint">Hint: ranked moves &amp; odds</button></div>
+      <div id="hints" data-testid="hints"></div>
+      <div id="legal" data-testid="legal"></div></section>
+  </div>
+  <details class="panel">
+    <summary>The seven departments — what to ask</summary>
+    <div class="q"><b>Publicity · Reach:</b> What is it promising, and warning you about?</div>
+    <div class="q"><b>Social Pressure · Belong:</b> What happens if you stop showing up?</div>
+    <div class="q"><b>Thought Reform · Believe:</b> What are you not allowed to read?</div>
+    <div class="q"><b>Leadership · Obey:</b> Who cannot be questioned?</div>
+    <div class="q"><b>Behaviour · Behave:</b> How must you act when outsiders watch?</div>
+    <div class="q"><b>Financial · Pay:</b> What does the next level cost?</div>
+    <div class="q"><b>Physical · Stay:</b> Who decides where you sleep and who you talk to?</div>
+  </details>
+  <section class="panel"><h3 style="margin-top:0">Event log</h3><div id="log" data-testid="log"></div></section>
+  <section id="debugpanel" class="panel" hidden><h3 style="margin-top:0">Omniscient debug</h3><div id="debug内容"></div><div id="debugbody"></div></section>
+</main>
+<script>
+const CAPS=["publicity","social_pressure","thought_reform","leadership","behaviour_modification","financial_extortion","physical_control"];
+const NAMES={publicity:"Publicity · Reach",social_pressure:"Social · Belong",thought_reform:"Thought · Believe",leadership:"Leadership · Obey",behaviour_modification:"Behaviour · Behave",financial_extortion:"Financial · Pay",physical_control:"Physical · Stay"};
+const POLICIES=["greedy","blocker","opportunistic","random","kingmaker","omniscient_blocker"];
+let catalog={}, blueprintsById={}, gameId=null, handVisible=false, lastSeat=-1, isDebug=false;
+const KW={recruit:"Place one more member this turn",protect:"First removal/move attempt is canceled",bind:"Next player must place this department if able",take:"Take 1 Influence from the player on your left",draw:"Draw a member card",convert:"Move a member between departments (movable variant)"};
+const CAPQ={publicity:"What is it promising?",social_pressure:"What happens if you stop showing up?",thought_reform:"What may you not read?",leadership:"Who cannot be questioned?",behaviour_modification:"How must you behave for outsiders?",financial_extortion:"What does the next level cost?",physical_control:"Who decides where you sleep?"};
+function badge(cap){return cap?`<span class="badge">→ ${NAMES[cap]||cap}</span>`:'';}
+function effectiveCounts(v){
+  const counts={}; for(const cap of CAPS)counts[cap]=(v.board[cap]||[]).length;
+  for(const [id,cap] of Object.entries(v.convert_overrides||{})){
+    for(const c of CAPS){if((v.board[c]||[]).includes(id)&&c!==cap){counts[c]--;counts[cap]++;}}
+  }
+  return counts;
+}
+function condProgress(c,counts){
+  if(c.kind==='need'){const cur=counts[c.type]||0;return{met:cur>=c.value,text:`${NAMES[c.type]}: ${cur}/${c.value}`,short:Math.max(0,c.value-cur)};}
+  if(c.kind==='refuse'){const cur=counts[c.type]||0;return{met:cur===0,text:`No ${NAMES[c.type]}: currently ${cur}`,short:cur};}
+  const a=counts[c.type_a]||0,b=counts[c.type_b]||0;return{met:a>=b+c.gap,text:`${NAMES[c.type_a]} ${a} vs ${NAMES[c.type_b]} ${b} (+${c.gap} needed)`,short:Math.max(0,b+c.gap-a)};
+}
+function blueprintProgress(bp,counts){
+  const parts=bp.conditions.map(c=>condProgress(c,counts));
+  return{parts,distance:parts.reduce((s,p)=>s+p.short,0),met:parts.filter(p=>p.met).length};
+}
+function actionLabel(a){
+  const p=a.split(':');
+  if(p[0]==='place'){const c=catalog[p[1]];return `Place ${c?c.name:p[1]} → ${(NAMES[c?.capability]||'')}`;}
+  if(p[0]==='remove')return `Remove 1 from ${NAMES[p[1]]||p[1]}`;
+  if(p[0]==='purge')return `Purge ${NAMES[p[1]]||p[1]}${p[2]?` (${p[2]})`:''} — empty it`;
+  if(p[0]==='replace')return `Replace in ${NAMES[p[2]]||p[2]} with ${cardName(p[1])}`;
+  if(p[0]==='keep')return `Keep ${cardName(p[1])}`;
+  if(p[0]==='seal')return `Seal ${NAMES[p[1]]||p[1]}`;
+  if(p[0]==='reveal')return 'Reveal Leader card (bonus action, blueprint exposed)';
+  return a;
+}
+function showPreview(cardId){
+  const c=catalog[cardId]; if(!c)return;
+  document.getElementById('previewBody').innerHTML=
+    `<div><b>${c.name}</b>${badge(c.capability)}</div>`+
+    `<div class="dim">${CAPQ[c.capability]||''}${c.keyword?` · Effect: ${KW[c.keyword.toLowerCase()]||c.keyword}`:' · No extra effect'}</div>`+
+    `<div class="quote"><span class="who">LEADER:</span> “${c.leader_text||''}”</div>`+
+    `<div class="quote"><span class="who">MEMBER:</span> “${c.member_text||''}”</div>`;
+  const pa=document.getElementById('previewActions'); pa.innerHTML='';
+  const a=`place:${cardId}`;
+  if(lastPayload && (lastPayload.legal||[]).includes(a) && lastPayload.current_is_human){
+    const b=document.createElement('button'); b.className='primary'; b.dataset.action=a;
+    b.textContent=`Play ${c.name} → ${NAMES[c.capability]}`;
+    b.addEventListener('click',()=>act(a)); pa.appendChild(b);
+  }
+}
+function showLeaderPreview(bp){
+  const full=blueprintsById[bp.id]||bp;
+  const counts=lastPayload?effectiveCounts(lastPayload.view):{};
+  const prog=blueprintProgress(full,counts);
+  document.getElementById('previewBody').innerHTML=
+    `<div><b>${full.name}</b> <span class="dim">(Leader blueprint)</span></div>`+
+    `<div style="margin:4px 0">${full.objective_text||''}</div>`+
+    (full.flavour_text?`<div class="quote"><span class="who">FLAVOUR:</span> “${full.flavour_text}”</div>`:'')+
+    `<ul class="checklist">${prog.parts.map(x=>`<li class="${x.met?'met':'unmet'}">${x.met?'✓':'•'} ${x.text}</li>`).join('')}</ul>`+
+    `<div class="dim">Reveal power: ${full.reveal_power||'extra action'} — revealing exposes this whole plan.</div>`;
+  document.getElementById('previewActions').innerHTML='';
+}
+async function api(path, body){
+  const r=await fetch(path,{method:body?"POST":"GET",headers:{"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
+  const j=await r.json(); if(!r.ok) throw new Error(j.error||r.status); return j;
+}
+function seatControls(){
+  const n=+document.getElementById('players').value, box=document.getElementById('seats'); box.innerHTML='';
+  for(let i=0;i<n;i++){
+    const wrap=document.createElement('span'); wrap.className='row';
+    wrap.innerHTML=`<label>P${i+1} <select data-seat-kind="${i}"><option value="agent">Agent</option><option value="human" ${i===0?'selected':''}>Human</option></select></label>
+      <label>Policy <select data-seat-pol="${i}">${POLICIES.map(p=>`<option ${p===POLICIES[i%4]?'selected':''}>${p}</option>`).join('')}</select></label>`;
+    box.appendChild(wrap);
+  }
+}
+document.getElementById('players').addEventListener('change',seatControls);
+function cardName(id){const c=catalog[id];return c?c.name:id;}
+function condText(c){
+  if(c.kind==='need')return `${NAMES[c.type]||c.type} ≥ ${c.value}`;
+  if(c.kind==='refuse')return `No ${NAMES[c.type]||c.type}`;
+  return `${(NAMES[c.type_a]||c.type_a)} ≥ ${(NAMES[c.type_b]||c.type_b)} + ${c.gap}`;
+}
+function render(payload){
+  if(!payload||!payload.view)return;
+  const v=payload.view; gameId=payload.game_id; isDebug=!!payload.debug;
+  if(v.seat!==lastSeat){handVisible=false;lastSeat=v.seat;}
+  const oc=v.outcome;
+  document.getElementById('status').innerHTML = oc
+    ? `<strong data-testid="outcome">Game over:</strong> ${oc.kind} — winners ${oc.winners.map(w=>'P'+(w+1)).join(', ')||'none'} at turn ${oc.turn} (${oc.reason})`
+    : `Turn ${v.turn} · Round ${v.round} · Phase <b>${v.phase}</b> · Seat <b>P${v.seat+1}</b> ${payload.current_is_human?'(human, paused)':'(agent)'} · Deck ${v.deck_count ?? (v.deck?v.deck.length:'?')} · Discard ${v.discard_count ?? (v.discard?v.discard.length:'?')}`;
+  const lastEv=[...(v.events||[])].reverse().find(e=>e.detail&&e.detail.card_id&&/^(place:|replace)/.test(e.action));
+  const banner=document.getElementById('banner');
+  if(lastEv){banner.hidden=false;banner.innerHTML=`<b>Last play:</b> ${lastEv.public_effect}`;}else banner.hidden=true;
+  const board=document.getElementById('board'); board.innerHTML='';
+  for(const cap of CAPS){
+    const ids=v.board[cap]||[], d=document.createElement('div'); d.className='dept';
+    d.innerHTML=`<h3>${NAMES[cap]}<span class="count">${ids.length}</span></h3>`+
+      ids.map(id=>`<button class="chipbtn ${lastEv&&lastEv.detail.card_id===id?'last':''}" data-preview="${id}">${cardName(id)}${badge(cap)}</button>`).join('');
+    board.appendChild(d);
+  }
+  board.querySelectorAll('[data-preview]').forEach(b=>b.addEventListener('click',()=>showPreview(b.dataset.preview)));
+  document.getElementById('playerslist').innerHTML=v.players.map(p=>{
+    const bp=p.blueprint?` — <button data-bpseat="${p.id}" title="Preview leader objective"><b>${p.blueprint.name}</b></button>`:p.revealed?' — revealed':' — hidden';
+    const hand=p.hand?`<div class="dim">Hand: ${p.hand.map(id=>`<span data-preview="${id}" style="cursor:pointer">${cardName(id)}${badge(catalog[id]?.capability)}</span>`).join(', ')}</div>`:`<div class="dim">Hand: ${p.hand_count} cards</div>`;
+    return `<div class="seat ${p.id===v.seat?'active':''}">P${p.id+1} ${p.name||''}${bp}${p.influence!==undefined?` · Influence ${p.influence}`:''}${hand}</div>`;
+  }).join('');
+  document.querySelectorAll('[data-bpseat]').forEach(b=>b.addEventListener('click',()=>{
+    const p=v.players.find(x=>x.id===+b.dataset.bpseat); if(p&&p.blueprint)showLeaderPreview(p.blueprint);}));
+  document.querySelectorAll('#playerslist [data-preview]').forEach(el=>el.addEventListener('click',()=>showPreview(el.dataset.preview)));
+  const me=v.players[v.viewer];
+  const showPrivate = me && (me.hand||me.blueprint) && handVisible;
+  document.getElementById('cover').hidden = !(payload.current_is_human && !isDebug && !handVisible);
+  document.getElementById('coverText').textContent = ` P${v.seat+1}'s turn — reveal only for that player.`;
+  document.getElementById('private').hidden = !showPrivate;
+  if(showPrivate && me.blueprint){
+    const full=blueprintsById[me.blueprint.id]||me.blueprint;
+    const counts=effectiveCounts(v), prog=blueprintProgress(full,counts);
+    document.getElementById('objective').innerHTML=
+      `<div><strong>Your objective — ${full.name}</strong>${badge(full.conditions[0]?.type||full.conditions[0]?.type_a||'')}</div>`+
+      `<div style="margin:4px 0">${full.objective_text||'Match all three conditions at the start of your turn to win.'}</div>`+
+      (full.flavour_text?`<div class="quote" style="font-style:italic">“${full.flavour_text}”</div>`:'')+
+      `<ul class="checklist">${prog.parts.map((x,i)=>`<li class="${x.met?'met':'unmet'}">${x.met?'✓':'•'} ${x.text} <span class="dim">(${condText(full.conditions[i])})</span></li>`).join('')}</ul>`+
+      `<div class="dim">Distance to win: <b>${prog.distance}</b> · Win is checked at the start of your turn · Reveal power: ${full.reveal_power||'extra action'}</div>`+
+      `<button id="objPreview" style="margin-top:4px">Preview leader card</button>`;
+    document.getElementById('objPreview').addEventListener('click',()=>showLeaderPreview(full));
+    document.getElementById('myhand').innerHTML = '<div class="dim" style="margin:6px 0">Click a card to preview it, then Play from the preview — or use Legal actions below.</div>' + (me.hand||[]).map(id=>{
+      const c=catalog[id]; return `<button class="handcard" data-preview="${id}"><b>${cardName(id)}</b>${badge(c?.capability)}${c?.keyword?` · ${c.keyword}`:''}<br><span class="dim">“${c?.member_text||''}”</span></button>`;
+    }).join('') || '<span class="dim">Hand empty</span>';
+    document.querySelectorAll('#myhand [data-preview]').forEach(b=>b.addEventListener('click',()=>showPreview(b.dataset.preview)));
+  }
+  const legal=document.getElementById('legal'); legal.innerHTML='';
+  const humanTurn=payload.current_is_human && !oc;
+  for(const a of (payload.legal||[])){
+    const b=document.createElement('button'); b.textContent=actionLabel(a); b.title=a; b.dataset.action=a; b.disabled=!humanTurn;
+    b.addEventListener('click',()=>act(a)); legal.appendChild(b);
+  }
+  if(!humanTurn && !oc) legal.innerHTML='<span class="dim">Agent turn — use Step / Run, or enable debug view.</span>';
+  document.getElementById('log').innerHTML=(v.events||[]).slice(-120).map(e=>`<div>T${e.turn} ${e.player!=null?'P'+(e.player+1):'—'} <b>${e.action}</b> — ${e.public_effect}</div>`).join('');
+  document.getElementById('log').scrollTop=1e9;
+  document.getElementById('debugpanel').hidden=!isDebug;
+  if(isDebug){
+    document.getElementById('debugbody').innerHTML =
+      `<div class="dim">Seed ${v.seed} · deck ${v.deck.map(cardName).join(', ')}</div>`+
+      v.players.map(p=>`<div>P${p.id+1} blueprint <b>${p.blueprint?.name}</b>: ${p.blueprint?.conditions.map(condText).join(' · ')}<br><span class="dim">Hand: ${p.hand.map(cardName).join(', ')}</span></div>`).join('')+
+      `<div style="margin-top:6px"><b>Agent rationale (latest):</b></div>`+
+      (v.events||[]).filter(e=>e.policy_rationale).slice(-8).map(e=>`<div class="dim">P${e.player+1}: ${e.policy_rationale}</div>`).join('');
+  }
+}
+async function act(action){ const p=await api('/api/action',{game_id:gameId,action}); render(p); }
+async function start(){
+  const n=+document.getElementById('players').value;
+  const humans=[...document.querySelectorAll('[data-seat-kind]')].map(s=>s.value==='human');
+  const policies=[...document.querySelectorAll('[data-seat-pol]')].map(s=>s.value);
+  const config={num_players:n,clock:+document.getElementById('clock').value,
+    victory_check:document.getElementById('victory').value,
+    timeout_outcome:document.getElementById('timeout').value,
+    member_effects:document.getElementById('effects').value,
+    reveal_power:document.getElementById('revealpow').value,
+    threshold_retune_pass: n>=5?'rig-'+n+'p':''};
+  const p=await api('/api/new',{seed:+document.getElementById('seed').value||42,humans,policies,config,paused:!humans.some(Boolean),debug:document.getElementById('debugmode').checked});
+  render(p);
+  if(document.getElementById('debugmode').checked) refreshDebug();
+}
+async function refreshDebug(){ if(!gameId)return; const p=await api(`/api/state?game=${gameId}&debug=1`); render(p); }
+document.getElementById('start').addEventListener('click',()=>start().catch(e=>alert(e.message)));
+document.getElementById('step').addEventListener('click',async()=>{
+  const p=await api('/api/step',{game_id:gameId,debug:document.getElementById('debugmode').checked}); render(p);});
+document.getElementById('run').addEventListener('click',async()=>{
+  let p;
+  do{ p=await api('/api/run',{game_id:gameId}); }while(false);
+  render(p); if(document.getElementById('debugmode').checked) refreshDebug();});
+document.getElementById('revealhand').addEventListener('click',()=>{handVisible=true;render(lastPayload);});
+document.getElementById('debugmode').addEventListener('change',async e=>{
+  if(!gameId)return; if(e.target.checked) await refreshDebug();
+  else { const p=await api(`/api/state?game=${gameId}`); render(p);} });
+document.getElementById('hintbtn').addEventListener('click',async()=>{
+  if(!gameId)return;
+  const out=await api('/api/hint',{game_id:gameId});
+  const o=out.odds||{};
+  document.getElementById('hints').innerHTML=
+    `<div class="dim">Distance to win: <b>${out.distance}</b> · Chance next draw helps (estimate): <b>${Math.round((o.probability||0)*100)}%</b> (${o.unseen_helpful_copies||0} helpful unseen / ${o.total_unseen||0} unseen)</div>`+
+    out.hints.map((h,i)=>`<div>${i+1}. <button data-hintaction="${h.action}" ${lastPayload&&lastPayload.current_is_human?'':'disabled'}>${actionLabel(h.action)}</button> <span class="dim">${h.reason}</span></div>`).join('');
+  document.querySelectorAll('[data-hintaction]').forEach(b=>b.addEventListener('click',()=>act(b.dataset.hintaction)));
+});
+document.getElementById('howtoClose').addEventListener('click',()=>{document.getElementById('howto').open=false;});
+document.getElementById('demo').addEventListener('click',async()=>{
+  document.querySelectorAll('[data-seat-kind]').forEach(s=>s.value='agent');
+  document.getElementById('seed').value='42';
+  await start();
+  const p=await api('/api/run',{game_id:gameId}); render(p);
+});
+let lastPayload=null;
+const _render=render; render=p=>{lastPayload=p;_render(p);};
+(async()=>{
+  seatControls();
+  const cat=await api('/api/catalog');
+  for(const c of cat.cards) catalog[c.id]=c;
+  for(const b of (cat.blueprints.blueprints||cat.blueprints||[])) blueprintsById[b.id]=b;
+})();
+</script>
+</body>
+</html>

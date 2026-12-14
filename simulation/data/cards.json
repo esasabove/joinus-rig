@@ -1,0 +1,674 @@
+[
+  {
+    "id": "doorstepper",
+    "name": "THE DOORSTEPPER",
+    "capability": "publicity",
+    "keyword": "recruit",
+    "leader_text": "Is your mother in? I need ten minutes of her evening.",
+    "member_text": "I made him tea. He knew my daughter's name before I told him."
+  },
+  {
+    "id": "leaflet_girl",
+    "name": "THE LEAFLET GIRL",
+    "capability": "publicity",
+    "keyword": "recruit",
+    "leader_text": "Nobody takes a leaflet from a man. Everybody takes one from her.",
+    "member_text": "She asked if I was okay. I wasn't, so I stopped."
+  },
+  {
+    "id": "podcast_host",
+    "name": "THE PODCAST HOST",
+    "capability": "publicity",
+    "keyword": "recruit",
+    "leader_text": "Two hundred thousand people a week, and he never raises his voice.",
+    "member_text": "I listened for a year before I noticed I agreed with everything."
+  },
+  {
+    "id": "woman_at_the_front_desk",
+    "name": "THE WOMAN AT THE FRONT DESK",
+    "capability": "publicity",
+    "keyword": "recruit",
+    "leader_text": "Free counselling for social anxiety. Tuesdays and Thursdays.",
+    "member_text": "It was free. Nobody had offered me anything free in years."
+  },
+  {
+    "id": "countdown_man",
+    "name": "THE COUNTDOWN MAN",
+    "capability": "publicity",
+    "keyword": "recruit",
+    "leader_text": "He has a date. He won't tell you the year.",
+    "member_text": "I keep a bag packed by the door. It's been there three years."
+  },
+  {
+    "id": "testimonial_woman",
+    "name": "THE TESTIMONIAL WOMAN",
+    "capability": "publicity",
+    "keyword": "draw",
+    "leader_text": "Before, I was a shell. Now look at me. Say it again.",
+    "member_text": "She looked so much better than me. I wanted whatever she'd taken."
+  },
+  {
+    "id": "man_in_the_white_coat",
+    "name": "THE MAN IN THE WHITE COAT",
+    "capability": "publicity",
+    "keyword": "draw",
+    "leader_text": "He doesn't say he's a doctor. He just doesn't correct you.",
+    "member_text": "He had a chart of my energy levels. Nobody had ever measured me before."
+  },
+  {
+    "id": "one_who_films_everything",
+    "name": "THE ONE WHO FILMS EVERYTHING",
+    "capability": "publicity",
+    "keyword": "draw",
+    "leader_text": "Every celebration, every ceremony. It's for the archive, it's for us.",
+    "member_text": "I'm in the background of every photo. It's the only place I exist now."
+  },
+  {
+    "id": "clipboard_woman",
+    "name": "THE CLIPBOARD WOMAN",
+    "capability": "publicity",
+    "keyword": "bind",
+    "leader_text": "Just your name and email. You can leave the list anytime.",
+    "member_text": "I don't remember writing my address. But it's my handwriting."
+  },
+  {
+    "id": "one_who_calls_back",
+    "name": "THE ONE WHO CALLS BACK",
+    "capability": "publicity",
+    "keyword": "bind",
+    "leader_text": "She follows up. Three times, then a fourth. Nobody follows up anymore.",
+    "member_text": "I missed the first two calls. She kept trying, and that felt like care."
+  },
+  {
+    "id": "woman_with_the_photograph",
+    "name": "THE WOMAN WITH THE PHOTOGRAPH",
+    "capability": "publicity",
+    "keyword": "take",
+    "leader_text": "This is her. Four pounds a month keeps her in school.",
+    "member_text": "I pay for a child I'll never meet. It's the one good thing."
+  },
+  {
+    "id": "rebrander",
+    "name": "THE REBRANDER",
+    "capability": "publicity",
+    "keyword": "convert",
+    "leader_text": "Same group, new name. Nobody joins a movement that sounds old.",
+    "member_text": "The name changed three times. My friends think I'm in something else."
+  },
+  {
+    "id": "lovebomber",
+    "name": "THE LOVEBOMBER",
+    "capability": "social_pressure",
+    "keyword": "recruit",
+    "leader_text": "You're not a member?! You're a natural — you'd fit right in.",
+    "member_text": "I've never been so accepted in my life. I met them on Tuesday."
+  },
+  {
+    "id": "one_who_remembers_your_birthday",
+    "name": "THE ONE WHO REMEMBERS YOUR BIRTHDAY",
+    "capability": "social_pressure",
+    "keyword": "recruit",
+    "leader_text": "He remembers everyone's birthday. Do you know how rare that is?",
+    "member_text": "He sent a card. My sister didn't send a card. He barely knows me."
+  },
+  {
+    "id": "one_who_saved_you_a_seat",
+    "name": "THE ONE WHO SAVED YOU A SEAT",
+    "capability": "social_pressure",
+    "keyword": "recruit",
+    "leader_text": "There's always a chair next to her. She keeps it for you.",
+    "member_text": "I was going to skip. She'd saved me a seat, so I went."
+  },
+  {
+    "id": "one_who_introduces_you_as_family",
+    "name": "THE ONE WHO INTRODUCES YOU AS FAMILY",
+    "capability": "social_pressure",
+    "keyword": "recruit",
+    "leader_text": "This is my brother now. That's what we call it here.",
+    "member_text": "My mother asked who they were. I said family. She didn't argue."
+  },
+  {
+    "id": "one_who_calls_at_eleven",
+    "name": "THE ONE WHO CALLS AT ELEVEN",
+    "capability": "social_pressure",
+    "keyword": "bind",
+    "leader_text": "She just wants to know you're all right. She calls everyone.",
+    "member_text": "I put my phone face down at ten. She called the landline."
+  },
+  {
+    "id": "one_who_cries_when_you_miss_a_meeting",
+    "name": "THE ONE WHO CRIES WHEN YOU MISS A MEETING",
+    "capability": "social_pressure",
+    "keyword": "bind",
+    "leader_text": "Nobody's angry with you. She was just worried, she was crying.",
+    "member_text": "I missed one Thursday. I've not missed one since."
+  },
+  {
+    "id": "one_who_brings_a_gift",
+    "name": "THE ONE WHO BRINGS A GIFT",
+    "capability": "social_pressure",
+    "keyword": "take",
+    "leader_text": "Take it. It's nothing. You can give something back when you're ready.",
+    "member_text": "A hand-made blanket. I still don't know what I owe her for it."
+  },
+  {
+    "id": "one_who_keeps_score",
+    "name": "THE ONE WHO KEEPS SCORE",
+    "capability": "social_pressure",
+    "keyword": "take",
+    "leader_text": "She's kept every receipt. She drives people to meetings, she remembers.",
+    "member_text": "She hasn't mentioned the lifts. She will. I know she will."
+  },
+  {
+    "id": "one_you_came_with",
+    "name": "THE ONE YOU CAME WITH",
+    "capability": "social_pressure",
+    "keyword": "protect",
+    "leader_text": "They can talk about anyone but her. She brought six people in.",
+    "member_text": "If she left I'd go with her. That's why nobody pushes her."
+  },
+  {
+    "id": "one_who_covers_for_you",
+    "name": "THE ONE WHO COVERS FOR YOU",
+    "capability": "social_pressure",
+    "keyword": "protect",
+    "leader_text": "She told the group I had flu. Nobody asked her to.",
+    "member_text": "I told them he had flu. He doesn't know it cost me."
+  },
+  {
+    "id": "one_who_explains_away_the_leader",
+    "name": "THE ONE WHO EXPLAINS AWAY THE LEADER",
+    "capability": "social_pressure",
+    "keyword": "convert",
+    "leader_text": "He didn't mean it like that. He's tired. He loves you.",
+    "member_text": "She explained what he meant. It was better than what he said."
+  },
+  {
+    "id": "one_who_makes_it_fun",
+    "name": "THE ONE WHO MAKES IT FUN",
+    "capability": "social_pressure",
+    "keyword": "convert",
+    "leader_text": "Nobody stays for the doctrine. They stay for the singing on Sundays.",
+    "member_text": "I came for the study group. I stayed for the darts and Rachel's curry."
+  },
+  {
+    "id": "book_lender",
+    "name": "THE BOOK LENDER",
+    "capability": "thought_reform",
+    "keyword": "draw",
+    "leader_text": "Read this. Don't argue with it yet, just read it.",
+    "member_text": "I only asked one question. He gave me four books and a highlighter."
+  },
+  {
+    "id": "teachers_assistant",
+    "name": "THE TEACHER'S ASSISTANT",
+    "capability": "thought_reform",
+    "keyword": "draw",
+    "leader_text": "She has all the answers. She gives them one at a time.",
+    "member_text": "I asked about the contradictions. She said that's module four."
+  },
+  {
+    "id": "one_with_the_charts",
+    "name": "THE ONE WITH THE CHARTS",
+    "capability": "thought_reform",
+    "keyword": "draw",
+    "leader_text": "He can show you the numbers. The whole talk is numbers.",
+    "member_text": "I couldn't follow the maths but everyone nodded, so I nodded."
+  },
+  {
+    "id": "nutritionist",
+    "name": "THE NUTRITIONIST",
+    "capability": "thought_reform",
+    "keyword": "draw",
+    "leader_text": "It's an elimination diet. Your mind clears when your gut does.",
+    "member_text": "All we eat is brown. I feel lighter though, so it must be working."
+  },
+  {
+    "id": "one_who_explains_your_dream",
+    "name": "THE ONE WHO EXPLAINS YOUR DREAM",
+    "capability": "thought_reform",
+    "keyword": "draw",
+    "leader_text": "Write it down when you wake. Every dream is about your progress.",
+    "member_text": "I dreamt of my father. They said it meant I was ready."
+  },
+  {
+    "id": "one_who_proves_it_was_always_like_that",
+    "name": "THE ONE WHO PROVES IT WAS ALWAYS LIKE THAT",
+    "capability": "thought_reform",
+    "keyword": "convert",
+    "leader_text": "It was in the first lecture. He has the recording.",
+    "member_text": "I remembered it differently. He played the tape and I was wrong."
+  },
+  {
+    "id": "one_who_corrects_your_words",
+    "name": "THE ONE WHO CORRECTS YOUR WORDS",
+    "capability": "thought_reform",
+    "keyword": "convert",
+    "leader_text": "We don't say 'failed'. We say 'still arriving'.",
+    "member_text": "'Failed' keeps coming out. Everyone is very kind about it."
+  },
+  {
+    "id": "one_who_answers_a_question_with_a_question",
+    "name": "THE ONE WHO ANSWERS A QUESTION WITH A QUESTION",
+    "capability": "thought_reform",
+    "keyword": "convert",
+    "leader_text": "Questions are welcome. He always answers.",
+    "member_text": "I asked who decided. He asked me who I thought decided."
+  },
+  {
+    "id": "one_who_says_youre_not_ready",
+    "name": "THE ONE WHO SAYS YOU'RE NOT READY",
+    "capability": "thought_reform",
+    "keyword": "protect",
+    "leader_text": "You can't hear that yet. It's not you. It's where you are.",
+    "member_text": "I thought of something in the meeting. I'll be ready in six months."
+  },
+  {
+    "id": "one_who_sits_with_you_at_three",
+    "name": "THE ONE WHO SITS WITH YOU AT THREE",
+    "capability": "thought_reform",
+    "keyword": "protect",
+    "leader_text": "He'll stay up with anyone who's doubting. Never argues. Just stays.",
+    "member_text": "I said I'd ruin my life. He said he'd wait it out with me."
+  },
+  {
+    "id": "one_who_checks_what_you_read",
+    "name": "THE ONE WHO CHECKS WHAT YOU READ",
+    "capability": "thought_reform",
+    "keyword": "bind",
+    "leader_text": "We ask everyone to share their reading list. It's not a restriction.",
+    "member_text": "I started hiding the news app. Then I deleted it, in case he asked."
+  },
+  {
+    "id": "one_who_clears_your_shelves",
+    "name": "THE ONE WHO CLEARS YOUR SHELVES",
+    "capability": "thought_reform",
+    "keyword": "take",
+    "leader_text": "You won't need these. We'll take them, there's a small printing cost.",
+    "member_text": "Boxes went out in the van. I've read the same three hundred pages since."
+  },
+  {
+    "id": "one_who_collects_for_him",
+    "name": "THE ONE WHO COLLECTS FOR HIM",
+    "capability": "leadership",
+    "keyword": "take",
+    "leader_text": "It goes straight to him. He decides what the group needs.",
+    "member_text": "I gave my savings twice. I asked where it went. Everyone went quiet."
+  },
+  {
+    "id": "one_who_has_his_number",
+    "name": "THE ONE WHO HAS HIS NUMBER",
+    "capability": "leadership",
+    "keyword": "take",
+    "leader_text": "If you need him, ask her. She can always get him.",
+    "member_text": "I asked her to pass on a message. He never got it, I suppose."
+  },
+  {
+    "id": "founders_son",
+    "name": "THE FOUNDER'S SON",
+    "capability": "leadership",
+    "keyword": "take",
+    "leader_text": "He's not the leader. He'll be the next one, and he knows.",
+    "member_text": "He took the chair at dinner. Nobody sits in that chair. He did."
+  },
+  {
+    "id": "one_who_takes_the_minutes",
+    "name": "THE ONE WHO TAKES THE MINUTES",
+    "capability": "leadership",
+    "keyword": "draw",
+    "leader_text": "She writes everything down, so nobody misremembers what he said.",
+    "member_text": "I asked for the earlier minutes. She said they'd been destroyed."
+  },
+  {
+    "id": "one_who_decides_who_gets_an_audience",
+    "name": "THE ONE WHO DECIDES WHO GETS AN AUDIENCE",
+    "capability": "leadership",
+    "keyword": "bind",
+    "leader_text": "He sees three people a week. She decides which three.",
+    "member_text": "I asked for an hour. She offered fifteen minutes in eight months."
+  },
+  {
+    "id": "one_who_gives_the_orders",
+    "name": "THE ONE WHO GIVES THE ORDERS",
+    "capability": "leadership",
+    "keyword": "bind",
+    "leader_text": "Everything comes from him. She only passes it on, word for word.",
+    "member_text": "She said he wanted new drains. Twelve of us spent a Saturday digging."
+  },
+  {
+    "id": "untouchable_favourite",
+    "name": "THE UNTOUCHABLE FAVOURITE",
+    "capability": "leadership",
+    "keyword": "protect",
+    "leader_text": "She can say what she likes to him. She's proved herself.",
+    "member_text": "She told him the accounts were bad. Everyone froze. Nothing happened to her."
+  },
+  {
+    "id": "one_who_takes_the_blame",
+    "name": "THE ONE WHO TAKES THE BLAME",
+    "capability": "leadership",
+    "keyword": "protect",
+    "leader_text": "He said the venue was wrong. It was her. She took it.",
+    "member_text": "It was my booking. She said it was hers. Everyone nodded."
+  },
+  {
+    "id": "one_who_speaks_for_him",
+    "name": "THE ONE WHO SPEAKS FOR HIM",
+    "capability": "leadership",
+    "keyword": "protect",
+    "leader_text": "He doesn't do interviews. This is what he would have said.",
+    "member_text": "I wanted to hear him speak. He's been too tired for two years."
+  },
+  {
+    "id": "one_who_overrides_the_rules",
+    "name": "THE ONE WHO OVERRIDES THE RULES",
+    "capability": "leadership",
+    "keyword": "convert",
+    "leader_text": "The rules make us free. She knows when they can flex.",
+    "member_text": "I was told no, twice. She made one phone call and it was yes."
+  },
+  {
+    "id": "one_who_moves_people_around",
+    "name": "THE ONE WHO MOVES PEOPLE AROUND",
+    "capability": "leadership",
+    "keyword": "convert",
+    "leader_text": "Sometimes the group needs you somewhere else. It's not a demotion.",
+    "member_text": "I was in catering. Now I'm in finance. Nobody asked me anything."
+  },
+  {
+    "id": "one_who_forgives_you_on_his_behalf",
+    "name": "THE ONE WHO FORGIVES YOU ON HIS BEHALF",
+    "capability": "leadership",
+    "keyword": "convert",
+    "leader_text": "He isn't angry. He just wants you to hear it from her.",
+    "member_text": "She hugged me and said he's forgiven me. I never spoke to him."
+  },
+  {
+    "id": "perfect_member",
+    "name": "THE PERFECT MEMBER",
+    "capability": "behaviour_modification",
+    "keyword": "recruit",
+    "leader_text": "Watch him. Sit like him, speak like him, and you'll get there.",
+    "member_text": "I copied how he holds his cup. That's the whole trick, I think."
+  },
+  {
+    "id": "one_who_fines_you",
+    "name": "THE ONE WHO FINES YOU",
+    "capability": "behaviour_modification",
+    "keyword": "take",
+    "leader_text": "It isn't punishment. It's a fee for the time we spent worrying.",
+    "member_text": "I was late on Tuesday. Twenty pounds. I'm not late anymore."
+  },
+  {
+    "id": "one_who_takes_your_clothes",
+    "name": "THE ONE WHO TAKES YOUR CLOTHES",
+    "capability": "behaviour_modification",
+    "keyword": "take",
+    "leader_text": "Your clothes go in the box. You'll get them when you leave.",
+    "member_text": "The trousers fit better than mine. They were someone else's."
+  },
+  {
+    "id": "one_who_scripts_your_calls",
+    "name": "THE ONE WHO SCRIPTS YOUR CALLS",
+    "capability": "behaviour_modification",
+    "keyword": "draw",
+    "leader_text": "Family calls are easier with a script. He writes them for people.",
+    "member_text": "I read the answers out. My mother said I sounded well."
+  },
+  {
+    "id": "one_who_checks_your_uniform",
+    "name": "THE ONE WHO CHECKS YOUR UNIFORM",
+    "capability": "behaviour_modification",
+    "keyword": "bind",
+    "leader_text": "It's not control. It's how we know you're with us today.",
+    "member_text": "My hair was a centimetre too long. I stood outside for an hour."
+  },
+  {
+    "id": "one_who_runs_the_drill",
+    "name": "THE ONE WHO RUNS THE DRILL",
+    "capability": "behaviour_modification",
+    "keyword": "bind",
+    "leader_text": "Two minutes of silence, four times a day. It's not hard.",
+    "member_text": "I count the minutes now. At work I count the minutes at my desk."
+  },
+  {
+    "id": "one_who_watches_you_eat",
+    "name": "THE ONE WHO WATCHES YOU EAT",
+    "capability": "behaviour_modification",
+    "keyword": "bind",
+    "leader_text": "He sits with people at meals. Some need an audience.",
+    "member_text": "I wasn't hungry. He waited. I finished it in the end."
+  },
+  {
+    "id": "one_who_smiles_for_you",
+    "name": "THE ONE WHO SMILES FOR YOU",
+    "capability": "behaviour_modification",
+    "keyword": "protect",
+    "leader_text": "She does the talking when you're not ready. She's good at it.",
+    "member_text": "My husband visited. She answered for me. He left happy."
+  },
+  {
+    "id": "one_who_signs_your_timesheet",
+    "name": "THE ONE WHO SIGNS YOUR TIMESHEET",
+    "capability": "behaviour_modification",
+    "keyword": "protect",
+    "leader_text": "Everything counts here. She makes sure your hours are counted properly.",
+    "member_text": "I have two hundred hours of volunteering. I've no idea for whom."
+  },
+  {
+    "id": "one_who_says_youre_doing_fine",
+    "name": "THE ONE WHO SAYS YOU'RE DOING FINE",
+    "capability": "behaviour_modification",
+    "keyword": "protect",
+    "leader_text": "He sees how much better you are. He tells you every week.",
+    "member_text": "It's the only good thing anyone's said since March. I need it now."
+  },
+  {
+    "id": "one_who_corrects_your_posture",
+    "name": "THE ONE WHO CORRECTS YOUR POSTURE",
+    "capability": "behaviour_modification",
+    "keyword": "convert",
+    "leader_text": "Your face is doing something. Let's fix it before the guests come.",
+    "member_text": "I don't know what my face was doing. I hold it differently now."
+  },
+  {
+    "id": "one_who_rewrites_the_rota",
+    "name": "THE ONE WHO REWRITES THE ROTA",
+    "capability": "behaviour_modification",
+    "keyword": "convert",
+    "leader_text": "The rota is a plan, not a punishment. It gets changed often.",
+    "member_text": "I'm on the kitchen every night now. I was on the ground floor before."
+  },
+  {
+    "id": "treasurer",
+    "name": "THE TREASURER",
+    "capability": "financial_extortion",
+    "keyword": "take",
+    "leader_text": "He just keeps the books. He isn't the one deciding anything.",
+    "member_text": "I asked for a receipt. He said receipts are available to members."
+  },
+  {
+    "id": "one_who_asks_your_salary",
+    "name": "THE ONE WHO ASKS YOUR SALARY",
+    "capability": "financial_extortion",
+    "keyword": "take",
+    "leader_text": "We ask everyone the same question. It's how we plan together.",
+    "member_text": "I told him the real number. I've never told my father that number."
+  },
+  {
+    "id": "one_who_arranges_the_loan",
+    "name": "THE ONE WHO ARRANGES THE LOAN",
+    "capability": "financial_extortion",
+    "keyword": "take",
+    "leader_text": "Everyone borrows. He knows which door of the bank to knock on.",
+    "member_text": "Four hundred a month for eleven years. He said it was a group rate."
+  },
+  {
+    "id": "one_who_runs_the_levels",
+    "name": "THE ONE WHO RUNS THE LEVELS",
+    "capability": "financial_extortion",
+    "keyword": "take",
+    "leader_text": "You're on three. Eight is where it opens up.",
+    "member_text": "I paid for eight. Nobody will tell me if eight is the last one."
+  },
+  {
+    "id": "one_who_keeps_the_ledger",
+    "name": "THE ONE WHO KEEPS THE LEDGER",
+    "capability": "financial_extortion",
+    "keyword": "take",
+    "leader_text": "She's the only one who sees everyone's contribution. She never judges.",
+    "member_text": "I asked what I owed. She knew. She knew before I asked."
+  },
+  {
+    "id": "one_who_gets_a_finders_fee",
+    "name": "THE ONE WHO GETS A FINDER'S FEE",
+    "capability": "financial_extortion",
+    "keyword": "recruit",
+    "leader_text": "Bring two people and your fee is halved. That's all it is.",
+    "member_text": "I brought my neighbour. It halved the fee, and I felt something."
+  },
+  {
+    "id": "one_who_runs_the_opportunity_meeting",
+    "name": "THE ONE WHO RUNS THE OPPORTUNITY MEETING",
+    "capability": "financial_extortion",
+    "keyword": "recruit",
+    "leader_text": "The presentation is Wednesday. Bring someone who's tired.",
+    "member_text": "Everyone there was doing well. I wanted that. I wanted it badly."
+  },
+  {
+    "id": "one_who_sold_you_the_course",
+    "name": "THE ONE WHO SOLD YOU THE COURSE",
+    "capability": "financial_extortion",
+    "keyword": "draw",
+    "leader_text": "The course is a gift. It's only expensive because of the paper.",
+    "member_text": "I couldn't afford it. He said that's exactly why it would work."
+  },
+  {
+    "id": "one_who_explains_the_invoice",
+    "name": "THE ONE WHO EXPLAINS THE INVOICE",
+    "capability": "financial_extortion",
+    "keyword": "draw",
+    "leader_text": "Module fee, meals, admin charge. He explains it very patiently.",
+    "member_text": "He went through it twice. It made sense while he was speaking."
+  },
+  {
+    "id": "one_who_takes_the_direct_debit",
+    "name": "THE ONE WHO TAKES THE DIRECT DEBIT",
+    "capability": "financial_extortion",
+    "keyword": "bind",
+    "leader_text": "It saves you the trouble. You don't want to forget a payment.",
+    "member_text": "It goes out on the first. I never see the account it goes into."
+  },
+  {
+    "id": "one_who_sets_the_price",
+    "name": "THE ONE WHO SETS THE PRICE",
+    "capability": "financial_extortion",
+    "keyword": "bind",
+    "leader_text": "He knows what each person can bear. It's not what you'd guess.",
+    "member_text": "I was quoted two thousand. My friend was quoted four. Same course."
+  },
+  {
+    "id": "one_who_pays_your_rent",
+    "name": "THE ONE WHO PAYS YOUR RENT",
+    "capability": "financial_extortion",
+    "keyword": "convert",
+    "leader_text": "A bridging loan, no interest. He wants you to stay close.",
+    "member_text": "I gave up my flat. He says it's temporary. It's been a year."
+  },
+  {
+    "id": "guard",
+    "name": "THE GUARD",
+    "capability": "physical_control",
+    "keyword": "protect",
+    "leader_text": "He's not licensed. He's just someone who cares about the gate.",
+    "member_text": "I asked to walk to the village. He offered to drive me instead."
+  },
+  {
+    "id": "one_on_night_watch",
+    "name": "THE ONE ON NIGHT WATCH",
+    "capability": "physical_control",
+    "keyword": "protect",
+    "leader_text": "Someone has to stay up. We take turns, it's completely fair.",
+    "member_text": "I watch his torch pass my window four times a night."
+  },
+  {
+    "id": "one_who_shares_your_room",
+    "name": "THE ONE WHO SHARES YOUR ROOM",
+    "capability": "physical_control",
+    "keyword": "protect",
+    "leader_text": "Nobody sleeps alone here. It's safer and it's kinder.",
+    "member_text": "She's very kind. I call my sister from the bathroom, tap running."
+  },
+  {
+    "id": "one_who_holds_the_keys",
+    "name": "THE ONE WHO HOLDS THE KEYS",
+    "capability": "physical_control",
+    "keyword": "protect",
+    "leader_text": "One set of keys. He keeps them so nobody loses anything.",
+    "member_text": "The car keys are on his wall. I've learned not to look at them."
+  },
+  {
+    "id": "one_who_brings_her_brother",
+    "name": "THE ONE WHO BRINGS HER BROTHER",
+    "capability": "physical_control",
+    "keyword": "recruit",
+    "leader_text": "She came with her brother. Now the family's together, all four.",
+    "member_text": "I called my brother when I was happy. I wanted him to see it."
+  },
+  {
+    "id": "driver",
+    "name": "THE DRIVER",
+    "capability": "physical_control",
+    "keyword": "recruit",
+    "leader_text": "He does the pickups. Two hundred miles and never once complains.",
+    "member_text": "I got in the car for one weekend. I've been here seven months."
+  },
+  {
+    "id": "one_who_keeps_the_file",
+    "name": "THE ONE WHO KEEPS THE FILE",
+    "capability": "physical_control",
+    "keyword": "draw",
+    "leader_text": "She holds the papers so nobody has to worry about documents.",
+    "member_text": "She has my passport. It's safe, she says. It is, I suppose."
+  },
+  {
+    "id": "one_who_reads_your_mail",
+    "name": "THE ONE WHO READS YOUR MAIL",
+    "capability": "physical_control",
+    "keyword": "draw",
+    "leader_text": "He opens the post so nothing upsets you. It's a kindness.",
+    "member_text": "My bank wrote to me three times. I only saw one of the letters."
+  },
+  {
+    "id": "one_who_sets_the_curfew",
+    "name": "THE ONE WHO SETS THE CURFEW",
+    "capability": "physical_control",
+    "keyword": "bind",
+    "leader_text": "Ten o'clock, no exceptions. Eleven for the kitchen staff.",
+    "member_text": "I haven't been outside after ten in two years. It's easier."
+  },
+  {
+    "id": "one_who_takes_your_phone",
+    "name": "THE ONE WHO TAKES YOUR PHONE",
+    "capability": "physical_control",
+    "keyword": "bind",
+    "leader_text": "Your phone goes in the box, with the others. Nothing personal.",
+    "member_text": "I memorised my mother's number in the first week. I've never forgotten it."
+  },
+  {
+    "id": "one_who_assigns_the_rooms",
+    "name": "THE ONE WHO ASSIGNS THE ROOMS",
+    "capability": "physical_control",
+    "keyword": "convert",
+    "leader_text": "The room list is living. She puts people where they'll flourish.",
+    "member_text": "I was in the west wing. Now I'm next to people I've not met."
+  },
+  {
+    "id": "one_who_answers_for_you_at_the_hospital",
+    "name": "THE ONE WHO ANSWERS FOR YOU AT THE HOSPITAL",
+    "capability": "physical_control",
+    "keyword": "convert",
+    "leader_text": "He's the emergency contact. He knows your history better than you do.",
+    "member_text": "I woke up and he was already there. He'd told them everything about me."
+  }
+]

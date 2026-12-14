@@ -1,0 +1,632 @@
+{
+  "clock": 12,
+  "elapsed_s": 25.83,
+  "generated": "2026-12-13T16:31:43",
+  "players": 4,
+  "rows": [
+    {
+      "blueprint_wins": {
+        "north_star": 13.0,
+        "sunrise_wellness": 3.0,
+        "the_ark": 6.0,
+        "the_clearing": 3.0,
+        "the_garden": 15.0,
+        "the_iron_chapter": 1.0,
+        "the_opportunity": 11.0,
+        "the_restored": 27.0,
+        "the_vanguard": 15.0
+      },
+      "board_repeats_mean": 5.11,
+      "config": {
+        "mix": "all_greedy",
+        "variant": "baseline"
+      },
+      "deck_exhausted_games": 0,
+      "kingmaker_proxy_games": 62,
+      "label": "baseline/all_greedy",
+      "max_no_change_streak": 0,
+      "mean_stats": {
+        "abilities": 0.0,
+        "actions": 42.935,
+        "draws": 41.315,
+        "passes": 7.845,
+        "placements": 31.485,
+        "purges": 10.045,
+        "removals": 1.405,
+        "reveals": 1.62
+      },
+      "n": 200,
+      "outcome_kinds": {
+        "draw": 106,
+        "victory": 94
+      },
+      "sample_results": [
+        {
+          "blueprints": [
+            "the_vanguard",
+            "north_star",
+            "the_clearing",
+            "the_restored"
+          ],
+          "board_repeats": 9,
+          "board_snapshots": 48,
+          "deck_exhaustion_turn": null,
+          "draws_by_seat": {
+            "0": 12,
+            "1": 12,
+            "2": 12,
+            "3": 12
+          },
+          "final_counts": {
+            "behaviour_modification": 7,
+            "financial_extortion": 1,
+            "leadership": 1,
+            "physical_control": 0,
+            "publicity": 0,
+            "social_pressure": 6,
+            "thought_reform": 4
+          },
+          "kingmaker_proxy": false,
+          "max_no_change_streak": 0,
+          "outcome_kind": "draw",
+          "policies": [
+            "greedy",
+            "greedy",
+            "greedy",
+            "greedy"
+          ],
+          "reason": "round cap; no winner",
+          "seed": 100000,
+          "stats": {
+            "abilities": 0,
+            "actions": 50,
+            "draws": 48,
+            "passes": 15,
+            "placements": 36,
+            "purges": 13,
+            "removals": 1,
+            "reveals": 2,
+            "turns": 48
+          },
+          "turn": 48,
+          "winners": []
+        },
+        {
+          "blueprints": [
+            "sunrise_wellness",
+            "north_star",
+            "the_clearing",
+            "the_vanguard"
+          ],
+          "board_repeats": 2,
+          "board_snapshots": 21,
+          "deck_exhaustion_turn": null,
+          "draws_by_seat": {
+            "0": 6,
+            "1": 5,
+            "2": 5,
+            "3": 5
+          },
+          "final_counts": {
+            "behaviour_modification": 2,
+            "financial_extortion": 0,
+            "leadership": 1,
+            "physical_control": 0,
+            "publicity": 5,
+            "social_pressure": 6,
+            "thought_reform": 0
+          },
+          "kingmaker_proxy": true,
+          "max_no_change_streak": 0,
+          "outcome_kind": "victory",
+          "policies": [
+            "greedy",
+            "greedy",
+            "greedy",
+            "greedy"
+          ],
+          "reason": "start_of_turn",
+          "seed": 100001,
+          "stats": {
+            "abilities": 0,
+            "actions": 22,
+            "draws": 21,
+            "passes": 10,
+            "placements": 18,
+            "purges": 4,
+            "removals": 0,
+            "reveals": 1,
+            "turns": 22
+          },
+          "turn": 22,
+          "winners": [
+            1
+          ]
+        },
+        {
+          "blueprints": [
+            "the_opportunity",
+            "sunrise_wellness",
+            "the_vanguard",
+            "the_iron_chapter"
+          ],
+          "board_repeats": 6,
+          "board_snapshots": 48,
+          "deck_exhaustion_turn": null,
+          "draws_by_seat": {
+            "0": 12,
+            "1": 12,
+            "2": 12,
+            "3": 12
+          },
+          "final_counts": {
+            "behaviour_modification": 2,
+            "financial_extortion": 0,
+            "leadership": 3,
+            "physical_control": 1,
+            "publicity": 0,
+            "social_pressure": 7,
+            "thought_reform": 0
+          },
+          "kingmaker_proxy": false,
+          "max_no_change_streak": 0,
+          "outcome_kind": "draw",
+          "policies": [
+            "greedy",
+            "greedy",
+            "greedy",
+            "greedy"
+          ],
+          "reason": "round cap; no winner",
+          "seed": 100002,
+          "stats": {
+            "abilities": 0,
+            "actions": 49,
+            "draws": 48,
+            "passes": 13,
+            "placements": 33,
+            "purges": 13,
+            "removals": 3,
+            "reveals": 1,
+            "turns": 48
+          },
+          "turn": 48,
+          "winners": []
+        }
+      ],
+      "seat_wins": {
+        "0": 22.0,
+        "1": 30.0,
+        "2": 24.0,
+        "3": 18.0
+      },
+      "timeout_rate": 0.53,
+      "turns": {
+        "max": 48.0,
+        "median": 48.0,
+        "min": 9.0,
+        "p25": 37.0,
+        "p75": 48.0
+      },
+      "victory_rate": {
+        "rate": 0.47,
+        "wilson95": [
+          0.4020463337087108,
+          0.5390844266463886
+        ]
+      }
+    },
+    {
+      "blueprint_wins": {
+        "north_star": 20.0,
+        "sunrise_wellness": 7.0,
+        "the_ark": 5.0,
+        "the_clearing": 3.0,
+        "the_garden": 5.0,
+        "the_iron_chapter": 3.0,
+        "the_opportunity": 9.0,
+        "the_restored": 17.0,
+        "the_vanguard": 17.0
+      },
+      "board_repeats_mean": 6.035,
+      "config": {
+        "mix": "mixed4",
+        "variant": "baseline"
+      },
+      "deck_exhausted_games": 0,
+      "kingmaker_proxy_games": 60,
+      "label": "baseline/mixed4",
+      "max_no_change_streak": 1,
+      "mean_stats": {
+        "abilities": 0.0,
+        "actions": 44.685,
+        "draws": 43.06,
+        "passes": 7.8,
+        "placements": 30.99,
+        "purges": 7.58,
+        "removals": 5.13,
+        "reveals": 1.625
+      },
+      "n": 200,
+      "outcome_kinds": {
+        "draw": 114,
+        "victory": 86
+      },
+      "sample_results": [
+        {
+          "blueprints": [
+            "the_vanguard",
+            "north_star",
+            "the_clearing",
+            "the_restored"
+          ],
+          "board_repeats": 14,
+          "board_snapshots": 48,
+          "deck_exhaustion_turn": null,
+          "draws_by_seat": {
+            "0": 12,
+            "1": 12,
+            "2": 12,
+            "3": 12
+          },
+          "final_counts": {
+            "behaviour_modification": 8,
+            "financial_extortion": 0,
+            "leadership": 0,
+            "physical_control": 1,
+            "publicity": 0,
+            "social_pressure": 3,
+            "thought_reform": 4
+          },
+          "kingmaker_proxy": false,
+          "max_no_change_streak": 1,
+          "outcome_kind": "draw",
+          "policies": [
+            "greedy",
+            "random",
+            "blocker",
+            "opportunistic"
+          ],
+          "reason": "round cap; no winner",
+          "seed": 100000,
+          "stats": {
+            "abilities": 0,
+            "actions": 49,
+            "draws": 48,
+            "passes": 16,
+            "placements": 33,
+            "purges": 12,
+            "removals": 3,
+            "reveals": 1,
+            "turns": 48
+          },
+          "turn": 48,
+          "winners": []
+        },
+        {
+          "blueprints": [
+            "sunrise_wellness",
+            "north_star",
+            "the_clearing",
+            "the_vanguard"
+          ],
+          "board_repeats": 2,
+          "board_snapshots": 48,
+          "deck_exhaustion_turn": null,
+          "draws_by_seat": {
+            "0": 12,
+            "1": 12,
+            "2": 12,
+            "3": 12
+          },
+          "final_counts": {
+            "behaviour_modification": 2,
+            "financial_extortion": 0,
+            "leadership": 0,
+            "physical_control": 5,
+            "publicity": 6,
+            "social_pressure": 7,
+            "thought_reform": 0
+          },
+          "kingmaker_proxy": false,
+          "max_no_change_streak": 0,
+          "outcome_kind": "draw",
+          "policies": [
+            "greedy",
+            "random",
+            "blocker",
+            "opportunistic"
+          ],
+          "reason": "round cap; no winner",
+          "seed": 100001,
+          "stats": {
+            "abilities": 0,
+            "actions": 50,
+            "draws": 48,
+            "passes": 19,
+            "placements": 36,
+            "purges": 9,
+            "removals": 5,
+            "reveals": 2,
+            "turns": 48
+          },
+          "turn": 48,
+          "winners": []
+        },
+        {
+          "blueprints": [
+            "the_opportunity",
+            "sunrise_wellness",
+            "the_vanguard",
+            "the_iron_chapter"
+          ],
+          "board_repeats": 8,
+          "board_snapshots": 48,
+          "deck_exhaustion_turn": null,
+          "draws_by_seat": {
+            "0": 12,
+            "1": 12,
+            "2": 12,
+            "3": 12
+          },
+          "final_counts": {
+            "behaviour_modification": 2,
+            "financial_extortion": 0,
+            "leadership": 2,
+            "physical_control": 0,
+            "publicity": 0,
+            "social_pressure": 4,
+            "thought_reform": 2
+          },
+          "kingmaker_proxy": false,
+          "max_no_change_streak": 1,
+          "outcome_kind": "draw",
+          "policies": [
+            "greedy",
+            "random",
+            "blocker",
+            "opportunistic"
+          ],
+          "reason": "round cap; no winner",
+          "seed": 100002,
+          "stats": {
+            "abilities": 0,
+            "actions": 49,
+            "draws": 48,
+            "passes": 4,
+            "placements": 31,
+            "purges": 12,
+            "removals": 3,
+            "reveals": 1,
+            "turns": 48
+          },
+          "turn": 48,
+          "winners": []
+        }
+      ],
+      "seat_wins": {
+        "0": 18.0,
+        "1": 5.0,
+        "2": 16.0,
+        "3": 47.0
+      },
+      "timeout_rate": 0.57,
+      "turns": {
+        "max": 48.0,
+        "median": 48.0,
+        "min": 19.0,
+        "p25": 41.0,
+        "p75": 48.0
+      },
+      "victory_rate": {
+        "rate": 0.43,
+        "wilson95": [
+          0.36334204488394795,
+          0.49929639594461706
+        ]
+      }
+    },
+    {
+      "blueprint_wins": {
+        "north_star": 1.0,
+        "the_clearing": 1.0
+      },
+      "board_repeats_mean": 8.255,
+      "config": {
+        "mix": "all_random",
+        "variant": "baseline"
+      },
+      "deck_exhausted_games": 0,
+      "kingmaker_proxy_games": 2,
+      "label": "baseline/all_random",
+      "max_no_change_streak": 4,
+      "mean_stats": {
+        "abilities": 0.0,
+        "actions": 49.42,
+        "draws": 47.975,
+        "passes": 5.115,
+        "placements": 29.63,
+        "purges": 1.725,
+        "removals": 14.19,
+        "reveals": 1.445
+      },
+      "n": 200,
+      "outcome_kinds": {
+        "draw": 198,
+        "victory": 2
+      },
+      "sample_results": [
+        {
+          "blueprints": [
+            "the_vanguard",
+            "north_star",
+            "the_clearing",
+            "the_restored"
+          ],
+          "board_repeats": 8,
+          "board_snapshots": 48,
+          "deck_exhaustion_turn": null,
+          "draws_by_seat": {
+            "0": 12,
+            "1": 12,
+            "2": 12,
+            "3": 12
+          },
+          "final_counts": {
+            "behaviour_modification": 2,
+            "financial_extortion": 0,
+            "leadership": 5,
+            "physical_control": 1,
+            "publicity": 1,
+            "social_pressure": 3,
+            "thought_reform": 1
+          },
+          "kingmaker_proxy": false,
+          "max_no_change_streak": 2,
+          "outcome_kind": "draw",
+          "policies": [
+            "random",
+            "random",
+            "random",
+            "random"
+          ],
+          "reason": "round cap; no winner",
+          "seed": 100000,
+          "stats": {
+            "abilities": 0,
+            "actions": 52,
+            "draws": 48,
+            "passes": 9,
+            "placements": 32,
+            "purges": 3,
+            "removals": 11,
+            "reveals": 4,
+            "turns": 48
+          },
+          "turn": 48,
+          "winners": []
+        },
+        {
+          "blueprints": [
+            "sunrise_wellness",
+            "north_star",
+            "the_clearing",
+            "the_vanguard"
+          ],
+          "board_repeats": 6,
+          "board_snapshots": 48,
+          "deck_exhaustion_turn": null,
+          "draws_by_seat": {
+            "0": 12,
+            "1": 12,
+            "2": 12,
+            "3": 12
+          },
+          "final_counts": {
+            "behaviour_modification": 1,
+            "financial_extortion": 2,
+            "leadership": 1,
+            "physical_control": 1,
+            "publicity": 4,
+            "social_pressure": 1,
+            "thought_reform": 2
+          },
+          "kingmaker_proxy": false,
+          "max_no_change_streak": 1,
+          "outcome_kind": "draw",
+          "policies": [
+            "random",
+            "random",
+            "random",
+            "random"
+          ],
+          "reason": "round cap; no winner",
+          "seed": 100001,
+          "stats": {
+            "abilities": 0,
+            "actions": 50,
+            "draws": 48,
+            "passes": 7,
+            "placements": 29,
+            "purges": 0,
+            "removals": 17,
+            "reveals": 2,
+            "turns": 48
+          },
+          "turn": 48,
+          "winners": []
+        },
+        {
+          "blueprints": [
+            "the_opportunity",
+            "sunrise_wellness",
+            "the_vanguard",
+            "the_iron_chapter"
+          ],
+          "board_repeats": 8,
+          "board_snapshots": 48,
+          "deck_exhaustion_turn": null,
+          "draws_by_seat": {
+            "0": 12,
+            "1": 12,
+            "2": 12,
+            "3": 12
+          },
+          "final_counts": {
+            "behaviour_modification": 2,
+            "financial_extortion": 0,
+            "leadership": 4,
+            "physical_control": 2,
+            "publicity": 2,
+            "social_pressure": 6,
+            "thought_reform": 1
+          },
+          "kingmaker_proxy": false,
+          "max_no_change_streak": 1,
+          "outcome_kind": "draw",
+          "policies": [
+            "random",
+            "random",
+            "random",
+            "random"
+          ],
+          "reason": "round cap; no winner",
+          "seed": 100002,
+          "stats": {
+            "abilities": 0,
+            "actions": 50,
+            "draws": 48,
+            "passes": 8,
+            "placements": 32,
+            "purges": 2,
+            "removals": 11,
+            "reveals": 2,
+            "turns": 48
+          },
+          "turn": 48,
+          "winners": []
+        }
+      ],
+      "seat_wins": {
+        "0": 1.0,
+        "3": 1.0
+      },
+      "timeout_rate": 0.99,
+      "turns": {
+        "max": 48.0,
+        "median": 48.0,
+        "min": 45.0,
+        "p25": 48.0,
+        "p75": 48.0
+      },
+      "victory_rate": {
+        "rate": 0.01,
+        "wilson95": [
+          0.0027466006037749346,
+          0.03572248519617954
+        ]
+      }
+    }
+  ],
+  "seeds_per_cell": 200
+}

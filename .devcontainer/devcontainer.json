@@ -1,0 +1,12 @@
+{
+  "name": "JoinUs rig",
+  "image": "mcr.microsoft.com/devcontainers/python:1-0.22-3.12-bookworm",
+  "forwardPorts": [8765],
+  "portsAttributes": {
+    "8765": {
+      "label": "JoinUs testing rig",
+      "onAutoForward": "openPreview"
+    }
+  },
+  "postCreateCommand": "python3 -m unittest discover -s simulation -p 'test_*.py' 2>&1 | tail -5"
+}
